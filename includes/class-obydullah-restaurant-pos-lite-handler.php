@@ -82,8 +82,8 @@ if (!class_exists('Obydullah_Restaurant_POS_Lite_Handler')) {
         public function register_admin_menu()
         {
             add_menu_page(
-                __('OBY Restaurant POS', 'obydullah-restaurant-pos-lite'),
-                __('OBY Restaurant POS', 'obydullah-restaurant-pos-lite'),
+                __('Restaurant POS', 'obydullah-restaurant-pos-lite'),
+                __('Restaurant POS', 'obydullah-restaurant-pos-lite'),
                 'manage_options',
                 'obydullah-restaurant-pos-lite',
                 [$this->dashboard, 'render_page'],

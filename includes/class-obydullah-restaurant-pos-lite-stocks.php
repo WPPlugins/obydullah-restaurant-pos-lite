@@ -40,236 +40,275 @@ class Obydullah_Restaurant_POS_Lite_Stocks
     public function render_page()
     {
         ?>
-        <div class="wrap orpl-stocks-page">
-            <h1 class="wp-heading-inline mb-3">
-                <?php esc_html_e('Stock Management', 'obydullah-restaurant-pos-lite'); ?>
-            </h1>
-            <hr class="wp-header-end">
-            <!-- Stock Summary Cards -->
-            <div class="row mb-4">
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="stock-summary-card text-center">
-                        <h3 class="text-muted">In Stock</h3>
-                        <p id="in-stock-count" class="summary-number text-primary">0</p>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="stock-summary-card text-center">
-                        <h3 class="text-muted">Out of Stock</h3>
-                        <p id="out-stock-count" class="summary-number text-danger">0</p>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="stock-summary-card text-center">
-                        <h3 class="text-muted">Low Stock</h3>
-                        <p id="low-stock-count" class="summary-number text-warning">0</p>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 mb-3">
-                    <div class="stock-summary-card text-center">
-                        <h3 class="text-muted">Total Products</h3>
-                        <p id="total-stocks-count" class="summary-number text-info">0</p>
-                    </div>
-                </div>
+<div class="wrap orpl-stocks-page">
+    <h1 class="wp-heading-inline mb-3">
+        <?php esc_html_e('Stock Management', 'obydullah-restaurant-pos-lite'); ?>
+    </h1>
+    <hr class="wp-header-end">
+    <!-- Stock Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <div class="stock-summary-card text-center">
+                <h3 class="text-muted">In Stock</h3>
+                <p id="in-stock-count" class="summary-number text-primary">0</p>
             </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <div class="stock-summary-card text-center">
+                <h3 class="text-muted">Out of Stock</h3>
+                <p id="out-stock-count" class="summary-number text-danger">0</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <div class="stock-summary-card text-center">
+                <h3 class="text-muted">Low Stock</h3>
+                <p id="low-stock-count" class="summary-number text-warning">0</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <div class="stock-summary-card text-center">
+                <h3 class="text-muted">Total Products</h3>
+                <p id="total-stocks-count" class="summary-number text-info">0</p>
+            </div>
+        </div>
+    </div>
 
-            <div class="row mt-3">
-                <!-- Left: Add Stock Form -->
-                <div class="col-lg-4">
-                    <div class="bg-light p-4 rounded shadow-sm">
-                        <h2 class="mb-3 mt-1">
-                            <?php esc_html_e('Add Stock Entry', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
-                        <form id="add-stock-form" method="post">
-                            <?php wp_nonce_field('orpl_add_stock', 'stock_nonce'); ?>
+    <div class="row mt-3">
+        <!-- Left: Add Stock Form -->
+        <div class="col-lg-4">
+            <div class="bg-light p-4 rounded shadow-sm">
+                <h2 class="mb-3 mt-1">
+                    <?php esc_html_e('Add Stock Entry', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+                <form id="add-stock-form" method="post">
+                    <?php wp_nonce_field('orpl_add_stock', 'stock_nonce'); ?>
 
-                            <!-- Product Selection -->
-                            <div class="mb-3">
-                                <label for="stock-product" class="form-label d-block mb-1">
-                                    <?php esc_html_e('Product', 'obydullah-restaurant-pos-lite'); ?> <span class="text-danger">*</span>
-                                </label>
-                                <select name="fk_product_id" id="stock-product" class="form-control" required>
-                                    <option value=""><?php esc_html_e('Select Product', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
+                    <!-- Product Selection -->
+                    <div class="mb-3">
+                        <label for="stock-product" class="form-label d-block mb-1">
+                            <?php esc_html_e('Product', 'obydullah-restaurant-pos-lite'); ?> <span
+                                class="text-danger">*</span>
+                        </label>
+                        <select name="fk_product_id" id="stock-product" class="form-control" required>
+                            <option value=""><?php esc_html_e('Select Product', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Cost and Price -->
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-2 mb-md-0">
+                            <label for="net-cost" class="form-label d-block mb-1">
+                                <?php esc_html_e('Buy Price', 'obydullah-restaurant-pos-lite'); ?><span
+                                    class="currency-symbol mr-2">
+                                    (<?php echo esc_html($this->get_currency_symbol()); ?>)</span><span
+                                    class="text-danger">*</span>
+                            </label>
+                            <div class="d-flex align-items-center">
+                                <input name="net_cost" id="net-cost" type="number" step="0.01" min="0" value="0.00"
+                                    class="form-control currency-input" required>
                             </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="sale-cost" class="form-label d-block mb-1">
+                                <?php esc_html_e('Sale Price', 'obydullah-restaurant-pos-lite'); ?><span
+                                    class="currency-symbol mr-2">
+                                    (<?php echo esc_html($this->get_currency_symbol()); ?>)</span><span
+                                    class="text-danger">*</span>
+                            </label>
+                            <div class="d-flex align-items-center">
+                                <input name="sale_cost" id="sale-cost" type="number" step="0.01" min="0" value="0.00"
+                                    class="form-control currency-input" required>
+                            </div>
+                        </div>
+                    </div>
 
-                            <!-- Cost and Price -->
-                            <div class="row mb-3">
-                                <div class="col-md-6 mb-2 mb-md-0">
-                                    <label for="net-cost" class="form-label d-block mb-1">
-                                        <?php esc_html_e('Buy Price', 'obydullah-restaurant-pos-lite'); ?><span class="currency-symbol mr-2"> (<?php echo esc_html($this->get_currency_symbol()); ?>)</span><span class="text-danger">*</span>
-                                    </label>
-                                    <div class="d-flex align-items-center">
-                                        <input name="net_cost" id="net-cost" type="number" step="0.01" min="0" value="0.00" class="form-control currency-input" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="sale-cost" class="form-label d-block mb-1">
-                                        <?php esc_html_e('Sale Price', 'obydullah-restaurant-pos-lite'); ?><span class="currency-symbol mr-2"> (<?php echo esc_html($this->get_currency_symbol()); ?>)</span><span class="text-danger">*</span>
-                                    </label>
-                                    <div class="d-flex align-items-center">
-                                        <input name="sale_cost" id="sale-cost" type="number" step="0.01" min="0" value="0.00" class="form-control currency-input" required>
-                                    </div>
+                    <!-- Quantity and Status -->
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-2 mb-md-0">
+                            <label for="stock-quantity" class="form-label d-block mb-1">
+                                <?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?> <span
+                                    class="text-danger">*</span>
+                            </label>
+                            <input name="quantity" id="stock-quantity" type="number" min="0" value="1"
+                                class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="stock-status" class="form-label d-block mb-1">
+                                <?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <select name="status" id="stock-status" class="form-control">
+                                <option value="inStock">
+                                    <?php esc_html_e('In Stock', 'obydullah-restaurant-pos-lite'); ?></option>
+                                <option value="outStock">
+                                    <?php esc_html_e('Out of Stock', 'obydullah-restaurant-pos-lite'); ?></option>
+                                <option value="lowStock">
+                                    <?php esc_html_e('Low Stock', 'obydullah-restaurant-pos-lite'); ?></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Profit Calculation -->
+                    <div class="bg-white p-3 border rounded mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span
+                                class="font-weight-bold"><?php esc_html_e('Profit Margin:', 'obydullah-restaurant-pos-lite'); ?>
+                                &nbsp;</span>
+                            <span id="profit-margin" class="profit-value font-weight-bold">0.00%</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span
+                                class="font-weight-bold"><?php esc_html_e('Total Profit: ', 'obydullah-restaurant-pos-lite'); ?></span>
+                            <div class="d-flex align-items-center">
+                                <span class="mr-2">(<?php echo esc_html($this->get_currency_symbol()); ?>)</span>
+                                <span id="total-profit" class="profit-value font-weight-bold">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mt-4">
+                        <button type="submit" id="submit-stock" class="btn-primary mr-2">
+                            <span
+                                class="btn-text"><?php esc_html_e('Save Stock', 'obydullah-restaurant-pos-lite'); ?></span>
+                            <span class="spinner" style="display: none; margin-left: 5px;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Stocks Table -->
+        <div class="col-lg-8">
+            <div class="bg-light p-3 rounded shadow-sm border">
+                <h2 class="h5 mb-3 fw-semibold">
+                    <?php esc_html_e('Stock Management', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+
+                <!-- Search and Filter Section -->
+                <div class="search-section mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="search-group flex-grow-1">
+                            <label for="stock-search" class="form-label mb-1">
+                                <?php esc_html_e('Search Stocks', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text" id="stock-search" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('Stock name', 'obydullah-restaurant-pos-lite'); ?>">
+                                    <button type="button" id="clear-stock-search"
+                                        class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
+                                        style="display: none; padding: 0;">
+                                        <span class="text-muted fs-5">×</span>
+                                    </button>
                                 </div>
                             </div>
-
-                            <!-- Quantity and Status -->
-                            <div class="row mb-3">
-                                <div class="col-md-6 mb-2 mb-md-0">
-                                    <label for="stock-quantity" class="form-label d-block mb-1">
-                                        <?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?> <span class="text-danger">*</span>
-                                    </label>
-                                    <input name="quantity" id="stock-quantity" type="number" min="0" value="1" class="form-control" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="stock-status" class="form-label d-block mb-1">
-                                        <?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <select name="status" id="stock-status" class="form-control">
-                                        <option value="inStock"><?php esc_html_e('In Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                        <option value="outStock"><?php esc_html_e('Out of Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                        <option value="lowStock"><?php esc_html_e('Low Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    </select>
-                                </div>
+                            <div class="form-text">
+                                <?php esc_html_e('Search by stock name', 'obydullah-restaurant-pos-lite'); ?>
                             </div>
-
-                            <!-- Profit Calculation -->
-                            <div class="bg-white p-3 border rounded mb-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="font-weight-bold"><?php esc_html_e('Profit Margin:', 'obydullah-restaurant-pos-lite'); ?> &nbsp;</span>
-                                    <span id="profit-margin" class="profit-value font-weight-bold">0.00%</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="font-weight-bold"><?php esc_html_e('Total Profit: ', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    <div class="d-flex align-items-center">
-                                        <span class="mr-2">(<?php echo esc_html($this->get_currency_symbol()); ?>)</span>
-                                        <span id="total-profit" class="profit-value font-weight-bold">0.00</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="d-flex mt-4">
-                                <button type="submit" id="submit-stock" class="btn-primary mr-2">
-                                    <span class="btn-text"><?php esc_html_e('Save Stock', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    <span class="spinner" style="display: none; margin-left: 5px;"></span>
-                                </button>
-                            </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right: Stocks Table -->
-                <div class="col-lg-8">
-                    <div class="bg-light p-3 rounded shadow-sm border">
-                        <h2 class="h5 mb-3 fw-semibold">
-                            <?php esc_html_e('Stock Management', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
+                <!-- Quick Filters Row - Fixed button alignment -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4">
+                        <label for="status-filter" class="form-label small mb-1">
+                            <?php esc_html_e('Stock Status', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <select id="status-filter" class="form-control form-control-sm">
+                            <option value=""><?php esc_html_e('All Status', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="inStock"><?php esc_html_e('In Stock', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="outStock">
+                                <?php esc_html_e('Out of Stock', 'obydullah-restaurant-pos-lite'); ?></option>
+                            <option value="lowStock"><?php esc_html_e('Low Stock', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="quantity-filter" class="form-label small mb-1">
+                            <?php esc_html_e('Quantity Range', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <select id="quantity-filter" class="form-control form-control-sm">
+                            <option value=""><?php esc_html_e('All Quantities', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="zero"><?php esc_html_e('Zero Quantity', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="low"><?php esc_html_e('Low (1-10)', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="high"><?php esc_html_e('High (10+)', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+                </div>
 
-                        <!-- Search and Filter Section -->
-                        <div class="search-section mb-3">
-                            <div class="d-flex flex-wrap align-items-center gap-2">
-                                <div class="search-group flex-grow-1">
-                                    <label for="stock-search" class="form-label mb-1">
-                                        <?php esc_html_e('Search Stocks', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="position-relative flex-grow-1">
-                                            <input type="text" id="stock-search"
-                                                class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('Stock name', 'obydullah-restaurant-pos-lite'); ?>">
-                                            <button type="button" id="clear-stock-search"
-                                                class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
-                                                style="display: none; padding: 0;">
-                                                <span class="text-muted fs-5">×</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="form-text">
-                                        <?php esc_html_e('Search by stock name', 'obydullah-restaurant-pos-lite'); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Stocks Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered mb-2">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th><?php esc_html_e('Stock Name', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100"><?php esc_html_e('Buy Price', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100"><?php esc_html_e('Sale Price', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100"><?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100"><?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100" class="text-right">
+                                    <?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody id="stock-list" class="bg-white">
+                            <tr>
+                                <td colspan="7" class="text-center p-4">
+                                    <span class="spinner is-active"></span>
+                                    <?php esc_html_e('Loading stocks...', 'obydullah-restaurant-pos-lite'); ?>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                        <!-- Quick Filters Row - Fixed button alignment -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4">
-                                <label for="status-filter" class="form-label small mb-1">
-                                    <?php esc_html_e('Stock Status', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <select id="status-filter" class="form-control form-control-sm">
-                                    <option value=""><?php esc_html_e('All Status', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="inStock"><?php esc_html_e('In Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="outStock"><?php esc_html_e('Out of Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="lowStock"><?php esc_html_e('Low Stock', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                            <div class="col-md-4">
-                                <label for="quantity-filter" class="form-label small mb-1">
-                                    <?php esc_html_e('Quantity Range', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <select id="quantity-filter" class="form-control form-control-sm">
-                                    <option value=""><?php esc_html_e('All Quantities', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="zero"><?php esc_html_e('Zero Quantity', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="low"><?php esc_html_e('Low (1-10)', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="high"><?php esc_html_e('High (10+)', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Stocks Table -->
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover table-bordered mb-2">
-                                <thead>
-                                    <tr class="bg-primary text-white">
-                                        <th><?php esc_html_e('Stock Name', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100"><?php esc_html_e('Buy Price', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100"><?php esc_html_e('Sale Price', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100"><?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100"><?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100" class="text-right"><?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
-                                    </tr>
-                                </thead>
-                                <tbody id="stock-list" class="bg-white">
-                                    <tr>
-                                        <td colspan="7" class="text-center p-4">
-                                            <span class="spinner is-active"></span>
-                                            <?php esc_html_e('Loading stocks...', 'obydullah-restaurant-pos-lite'); ?>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Pagination -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
-                            <div class="tablenav-pages">
-                                <span class="displaying-num" id="displaying-num">0 <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
-                                <span class="pagination-links ms-2">
-                                    <a class="first-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
-                                    <a class="prev-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
-                                    <span class="paging-input">
-                                        <input class="current-page form-control form-control-sm" id="current-page-selector" type="text" name="paged" value="1">
-                                        <span class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?> <span class="total-pages">1</span></span>
-                                    </span>
-                                    <a class="next-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
-                                    <a class="last-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
-                                </span>
-                            </div>
-                            <div class="tablenav-pages">
-                                <select id="per-page-select" class="form-control form-control-sm">
-                                    <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                        </div>
+                <!-- Pagination -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
+                    <div class="tablenav-pages">
+                        <span class="displaying-num" id="displaying-num">0
+                            <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
+                        <span class="pagination-links ms-2">
+                            <a class="first-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
+                            <a class="prev-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
+                            <span class="paging-input">
+                                <input class="current-page form-control form-control-sm" id="current-page-selector"
+                                    type="text" name="paged" value="1">
+                                <span
+                                    class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?>
+                                    <span class="total-pages">1</span></span>
+                            </span>
+                            <a class="next-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
+                            <a class="last-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
+                        </span>
+                    </div>
+                    <div class="tablenav-pages">
+                        <select id="per-page-select" class="form-control form-control-sm">
+                            <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
-        <?php
+    </div>
+</div>
+<?php
     }
 
     /** Get products for stock form */
@@ -472,9 +511,6 @@ class Obydullah_Restaurant_POS_Lite_Stocks
             wp_send_json_error(__('Stock already exists for this product. Please use Stock Adjustments to modify quantity.', 'obydullah-restaurant-pos-lite'));
         }
 
-        // Calculate total investment
-        $total_investment = $net_cost * $quantity;
-
         // Start transaction
         $wpdb->query('START TRANSACTION');
 
@@ -491,16 +527,6 @@ class Obydullah_Restaurant_POS_Lite_Stocks
 
             if ($result === false) {
                 throw new Exception(__('Failed to add stock', 'obydullah-restaurant-pos-lite'));
-            }
-
-            $accounting_result = $wpdb->insert($accounting_table, [
-                'out_amount' => $total_investment,
-                'description' => 'Stock Purchase',
-                'created_at' => current_time('mysql')
-            ], ['%f', '%s', '%s']);
-
-            if ($accounting_result === false) {
-                throw new Exception(__('Failed to create accounting record', 'obydullah-restaurant-pos-lite'));
             }
 
             // Commit transaction

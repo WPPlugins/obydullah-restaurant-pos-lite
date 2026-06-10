@@ -4,7 +4,7 @@ Donate link: https://obydullah.com
 Tags: point of sale, orders, sales, inventory, takeaway
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: obydullah-restaurant-pos-lite
@@ -168,6 +168,11 @@ Yes, the plugin is fully translation-ready and includes .pot file for translator
 10. Settings Panel – Configure taxes, receipts, and system preferences.
 
 == Changelog ==
+
+= 1.0.3 =
+* Updated admin menu name for improved clarity
+* Improved Stock In functionality to only increase stock quantity
+* Fixed accounting table description display issue
 
 = 1.0.2 =
 * Dashboard UI improvements

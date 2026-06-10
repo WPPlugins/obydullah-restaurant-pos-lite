@@ -59,185 +59,200 @@ class Obydullah_Restaurant_POS_Lite_Accounting
     {
         $current_date = $this->format_date(gmdate('Y-m-d'));
         ?>
-        <div class="wrap">
-            <h1 class="wp-heading-inline mb-3">
-                <?php esc_html_e('Accounting', 'obydullah-restaurant-pos-lite'); ?>
-            </h1>
-            <hr class="wp-header-end">
+<div class="wrap">
+    <h1 class="wp-heading-inline mb-3">
+        <?php esc_html_e('Accounting', 'obydullah-restaurant-pos-lite'); ?>
+    </h1>
+    <hr class="wp-header-end">
 
-            <!-- Accounting Summary Cards -->
-            <div class="row mb-4">
-                <div class="col-lg-3 col-md-6 mb-3">
-                    <div class="bg-light p-4 rounded shadow-sm stock-summary-card border-left border-success">
-                        <h3 class="fs-6 fw-normal text-muted mb-2">
-                            <?php esc_html_e('Total In', 'obydullah-restaurant-pos-lite'); ?>
-                        </h3>
-                        <p class="summary-number text-success mb-0 fs-3 fw-bold" id="total-income">
-                            <?php echo esc_html($this->format_currency(0)); ?>
-                        </p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-3">
-                    <div class="bg-light p-4 rounded shadow-sm stock-summary-card border-left border-danger">
-                        <h3 class="fs-6 fw-normal text-muted mb-2">
-                            <?php esc_html_e('Total Out', 'obydullah-restaurant-pos-lite'); ?>
-                        </h3>
-                        <p class="summary-number text-danger mb-0 fs-3 fw-bold" id="total-expense">
-                            <?php echo esc_html($this->format_currency(0)); ?>
-                        </p>
-                    </div>
-                </div>
+    <!-- Accounting Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="bg-light p-4 rounded shadow-sm stock-summary-card border-left border-success">
+                <h3 class="fs-6 fw-normal text-muted mb-2">
+                    <?php esc_html_e('Total Income', 'obydullah-restaurant-pos-lite'); ?>
+                </h3>
+                <p class="summary-number text-success mb-0 fs-3 fw-bold" id="total-income">
+                    <?php echo esc_html($this->format_currency(0)); ?>
+                </p>
             </div>
-
-            <div class="row">
-                <!-- Left: Add Accounting Entry Form -->
-                <div class="col-lg-4 mb-4">
-                    <div class="bg-light p-4 rounded shadow-sm border h-100">
-                        <h2 class="fs-5 fw-semibold mb-3 mt-1 text-dark">
-                            <?php esc_html_e('Add Accounting Entry', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
-                        <form id="add-accounting-form" method="post">
-                            <?php wp_nonce_field('orpl_add_accounting_entry', 'accounting_nonce'); ?>
-
-                            <div class="mb-3">
-                                <!-- Income Amount -->
-                                <div class="form-group mb-3">
-                                    <label for="in-amount" class="form-label fw-semibold">
-                                        <?php esc_html_e('Income Amount', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <input name="in_amount" id="in-amount" type="number" step="0.01" min="0" value="0.00"
-                                        class="form-control form-control-sm" placeholder="0.00">
-                                </div>
-
-                                <!-- Expense Amount -->
-                                <div class="form-group mb-3">
-                                    <label for="out-amount" class="form-label fw-semibold">
-                                        <?php esc_html_e('Expense Amount', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <input name="out_amount" id="out-amount" type="number" step="0.01" min="0" value="0.00"
-                                        class="form-control form-control-sm" placeholder="0.00">
-                                </div>
-
-                                <!-- Description -->
-                                <div class="form-group mb-3">
-                                    <label for="entry-description" class="form-label fw-semibold">
-                                        <?php esc_html_e('Description', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <textarea name="description" id="entry-description" rows="3"
-                                        class="form-control form-control-sm"
-                                        placeholder="<?php esc_attr_e('Enter description for this entry (optional)', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
-                                </div>
-
-                                <!-- Date -->
-                                <div class="form-group mb-3">
-                                    <label for="entry-date" class="form-label fw-semibold">
-                                        <?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <input name="entry_date" id="entry-date" type="date"
-                                        value="<?php echo esc_attr($current_date); ?>"
-                                        class="form-control form-control-sm">
-                                </div>
-                            </div>
-
-                            <div class="mt-4">
-                                <button type="submit" id="submit-accounting" class="btn btn-primary w-100">
-                                    <span class="btn-text"><?php esc_html_e('Save Entry', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    <span class="spinner d-none"></span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Right: Accounting Table -->
-                <div class="col-lg-8">
-                    <div class="bg-light p-3 rounded shadow-sm border">
-                        <h2 class="h5 mb-3 fw-semibold">
-                            <?php esc_html_e('Accounting Entries', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
-
-                        <!-- Date Filter Section -->
-                        <div class="search-section mb-3">
-                            <div class="d-flex flex-wrap align-items-center gap-2">
-                                <div class="search-group flex-grow-1">
-                                    <label for="date-from" class="form-label mb-1">
-                                        <?php esc_html_e('Date Range', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <input type="date" id="date-from" class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('From Date', 'obydullah-restaurant-pos-lite'); ?>">
-                                            <span class="text-muted ml-1 mr-1"><?php esc_html_e('to', 'obydullah-restaurant-pos-lite'); ?></span>
-                                            <input type="date" id="date-to" class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('To Date', 'obydullah-restaurant-pos-lite'); ?>">
-                                            <button type="button" id="search-entries" class="btn btn-sm btn-dark">
-                                                <?php esc_html_e('Filter', 'obydullah-restaurant-pos-lite'); ?>
-                                            </button>
-                                            <button type="button" id="reset-filters" class="btn btn-sm btn-outline-secondary ml-1">
-                                                <?php esc_html_e('Reset', 'obydullah-restaurant-pos-lite'); ?>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="form-text">
-                                        <?php esc_html_e('Filter entries by date range', 'obydullah-restaurant-pos-lite'); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Accounting Entries Table -->
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover table-bordered mb-2">
-                                <thead>
-                                    <tr class="bg-primary text-white">
-                                        <th><?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Description', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="120"><?php esc_html_e('Income', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="120"><?php esc_html_e('Expense', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100" class="text-right"><?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
-                                    </tr>
-                                </thead>
-                                <tbody id="accounting-list" class="bg-white">
-                                    <tr>
-                                        <td colspan="5" class="text-center p-4">
-                                            <span class="spinner is-active"></span>
-                                            <?php esc_html_e('Loading accounting entries...', 'obydullah-restaurant-pos-lite'); ?>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Pagination -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
-                            <div class="tablenav-pages">
-                                <span class="displaying-num" id="displaying-num">0 <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
-                                <span class="pagination-links ms-2">
-                                    <a class="first-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
-                                    <a class="prev-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
-                                    <span class="paging-input">
-                                        <input class="current-page form-control form-control-sm" id="current-page-selector" type="text" name="paged" value="1">
-                                        <span class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?> <span class="total-pages">1</span></span>
-                                    </span>
-                                    <a class="next-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
-                                    <a class="last-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
-                                </span>
-                            </div>
-                            <div class="tablenav-pages">
-                                <select id="per-page-select" class="form-control form-control-sm">
-                                    <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
-        <?php
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="bg-light p-4 rounded shadow-sm stock-summary-card border-left border-danger">
+                <h3 class="fs-6 fw-normal text-muted mb-2">
+                    <?php esc_html_e('Total Expense', 'obydullah-restaurant-pos-lite'); ?>
+                </h3>
+                <p class="summary-number text-danger mb-0 fs-3 fw-bold" id="total-expense">
+                    <?php echo esc_html($this->format_currency(0)); ?>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left: Add Accounting Entry Form -->
+        <div class="col-lg-4 mb-4">
+            <div class="bg-light p-4 rounded shadow-sm border h-100">
+                <h2 class="fs-5 fw-semibold mb-3 mt-1 text-dark">
+                    <?php esc_html_e('Add Accounting Entry', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+                <form id="add-accounting-form" method="post">
+                    <?php wp_nonce_field('orpl_add_accounting_entry', 'accounting_nonce'); ?>
+
+                    <div class="mb-3">
+                        <!-- Income Amount -->
+                        <div class="form-group mb-3">
+                            <label for="in-amount" class="form-label fw-semibold">
+                                <?php esc_html_e('Income Amount', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <input name="in_amount" id="in-amount" type="number" step="0.01" min="0" value="0.00"
+                                class="form-control form-control-sm" placeholder="0.00">
+                        </div>
+
+                        <!-- Expense Amount -->
+                        <div class="form-group mb-3">
+                            <label for="out-amount" class="form-label fw-semibold">
+                                <?php esc_html_e('Expense Amount', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <input name="out_amount" id="out-amount" type="number" step="0.01" min="0" value="0.00"
+                                class="form-control form-control-sm" placeholder="0.00">
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group mb-3">
+                            <label for="entry-description" class="form-label fw-semibold">
+                                <?php esc_html_e('Description', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <textarea name="description" id="entry-description" rows="3"
+                                class="form-control form-control-sm"
+                                placeholder="<?php esc_attr_e('Enter description for this entry (optional)', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="form-group mb-3">
+                            <label for="entry-date" class="form-label fw-semibold">
+                                <?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <input name="entry_date" id="entry-date" type="date"
+                                value="<?php echo esc_attr($current_date); ?>" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" id="submit-accounting" class="btn btn-primary w-100">
+                            <span
+                                class="btn-text"><?php esc_html_e('Save Entry', 'obydullah-restaurant-pos-lite'); ?></span>
+                            <span class="spinner d-none"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Accounting Table -->
+        <div class="col-lg-8">
+            <div class="bg-light p-3 rounded shadow-sm border">
+                <h2 class="h5 mb-3 fw-semibold">
+                    <?php esc_html_e('Accounting Entries', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+
+                <!-- Date Filter Section -->
+                <div class="search-section mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="search-group flex-grow-1">
+                            <label for="date-from" class="form-label mb-1">
+                                <?php esc_html_e('Date Range', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="date" id="date-from" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('From Date', 'obydullah-restaurant-pos-lite'); ?>">
+                                    <span
+                                        class="text-muted ml-1 mr-1"><?php esc_html_e('to', 'obydullah-restaurant-pos-lite'); ?></span>
+                                    <input type="date" id="date-to" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('To Date', 'obydullah-restaurant-pos-lite'); ?>">
+                                    <button type="button" id="search-entries" class="btn btn-sm btn-dark">
+                                        <?php esc_html_e('Filter', 'obydullah-restaurant-pos-lite'); ?>
+                                    </button>
+                                    <button type="button" id="reset-filters"
+                                        class="btn btn-sm btn-outline-secondary ml-1">
+                                        <?php esc_html_e('Reset', 'obydullah-restaurant-pos-lite'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-text">
+                                <?php esc_html_e('Filter entries by date range', 'obydullah-restaurant-pos-lite'); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounting Entries Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered mb-2">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th><?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Description', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="120"><?php esc_html_e('Income', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="120"><?php esc_html_e('Expense', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100" class="text-right">
+                                    <?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounting-list" class="bg-white">
+                            <tr>
+                                <td colspan="5" class="text-center p-4">
+                                    <span class="spinner is-active"></span>
+                                    <?php esc_html_e('Loading accounting entries...', 'obydullah-restaurant-pos-lite'); ?>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
+                    <div class="tablenav-pages">
+                        <span class="displaying-num" id="displaying-num">0
+                            <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
+                        <span class="pagination-links ms-2">
+                            <a class="first-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
+                            <a class="prev-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
+                            <span class="paging-input">
+                                <input class="current-page form-control form-control-sm" id="current-page-selector"
+                                    type="text" name="paged" value="1">
+                                <span
+                                    class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?>
+                                    <span class="total-pages">1</span></span>
+                            </span>
+                            <a class="next-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
+                            <a class="last-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
+                        </span>
+                    </div>
+                    <div class="tablenav-pages">
+                        <select id="per-page-select" class="form-control form-control-sm">
+                            <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<?php
     }
 
     /** Get accounting entries with pagination and date filter */

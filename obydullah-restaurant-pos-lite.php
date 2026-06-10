@@ -3,7 +3,7 @@
  * Plugin Name: Obydullah Restaurant POS Lite
  * Plugin URI: https://obydullah.com/project/wordpress-restaurant-pos-lite-plugin
  * Description: A free plugin to manage restaurant orders, menu, and sales directly from your WordPress dashboard.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Shaik Obydullah
  * Author URI: https://obydullah.com
  * License: GPLv2 or later

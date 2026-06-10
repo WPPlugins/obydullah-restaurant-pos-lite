@@ -51,231 +51,44 @@ class Obydullah_Restaurant_POS_Lite_POS
     {
         $currency = $this->helpers->get_currency_symbol();
         ?>
-        <div class="wrap">
-            <h1 class="wp-heading-inline"><?php esc_html_e('Point of Sale (POS)', 'obydullah-restaurant-pos-lite'); ?></h1>
-            <hr class="wp-header-end">
+<div class="wrap">
+    <h1 class="wp-heading-inline"><?php esc_html_e('Point of Sale (POS)', 'obydullah-restaurant-pos-lite'); ?></h1>
+    <hr class="wp-header-end">
 
+    <div class="row">
+        <!-- Left Column: Categories and Stocks -->
+        <div class="col-lg-8">
             <div class="row">
-                <!-- Left Column: Categories and Stocks -->
-                <div class="col-lg-8">
-                    <div class="row">
-                        <!-- Categories Section -->
-                        <div class="col-12 mb-4">
-                            <div class="bg-light p-4 rounded shadow-sm">
-                                <h3 class="mb-3 mt-1"><?php esc_html_e('Categories', 'obydullah-restaurant-pos-lite'); ?></h3>
-                                <div class="orpl-categories-list" id="orpl-categories-list">
-                                    <button class="btn btn-outline-primary active mr-2 mb-2" data-category="all">
-                                        <?php esc_html_e('All Stocks', 'obydullah-restaurant-pos-lite'); ?>
-                                    </button>
-                                    <!-- Categories will be loaded via AJAX -->
-                                    <span class="spinner-border spinner-border-sm text-primary" role="status">
-                                        <span class="sr-only"><?php esc_html_e('Loading...', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Stocks Section -->
-                        <div class="col-12">
-                            <div class="bg-light p-4 rounded shadow-sm">
-                                <h3 class="mb-3"><?php esc_html_e('Stocks', 'obydullah-restaurant-pos-lite'); ?></h3>
-                                <div class="orpl-stocks-grid" id="orpl-stocks-grid">
-                                    <!-- Stocks will be loaded via AJAX -->
-                                    <div class="text-center py-5">
-                                        <div class="spinner-border text-primary" role="status">
-                                            <span class="sr-only"><?php esc_html_e('Loading...', 'obydullah-restaurant-pos-lite'); ?></span>
-                                        </div>
-                                        <p class="mt-2"><?php esc_html_e('Loading stocks...', 'obydullah-restaurant-pos-lite'); ?></p>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Categories Section -->
+                <div class="col-12 mb-4">
+                    <div class="bg-light p-4 rounded shadow-sm">
+                        <h3 class="mb-3 mt-1"><?php esc_html_e('Categories', 'obydullah-restaurant-pos-lite'); ?></h3>
+                        <div class="orpl-categories-list" id="orpl-categories-list">
+                            <button class="btn btn-outline-primary active mr-2 mb-2" data-category="all">
+                                <?php esc_html_e('All Stocks', 'obydullah-restaurant-pos-lite'); ?>
+                            </button>
+                            <!-- Categories will be loaded via AJAX -->
+                            <span class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span
+                                    class="sr-only"><?php esc_html_e('Loading...', 'obydullah-restaurant-pos-lite'); ?></span>
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Cart and Order Details -->
-                <div class="col-lg-4">
+                <!-- Stocks Section -->
+                <div class="col-12">
                     <div class="bg-light p-4 rounded shadow-sm">
-                        <!-- Customer -->
-                        <div class="form-group mb-3">
-                            <label for="orpl-customer" class="form-label">
-                                <?php esc_html_e('Customer:', 'obydullah-restaurant-pos-lite'); ?>
-                            </label>
-                            <select id="orpl-customer" class="form-control">
-                                <option value=""><?php esc_html_e('Walk-in Customer', 'obydullah-restaurant-pos-lite'); ?></option>
-                            </select>
-                        </div>
-
-                        <!-- Order Type Tabs -->
-                        <div class="pos-order-tabs mb-3">
-                            <div class="pos-tab-buttons btn-group btn-group-toggle w-100 mb-3">
-                                <label class="btn btn-outline-primary active">
-                                    <input type="radio" name="order-type" value="dineIn" checked>
-                                    <?php esc_html_e('Dine In', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <label class="btn btn-outline-primary">
-                                    <input type="radio" name="order-type" value="takeAway">
-                                    <?php esc_html_e('Take Away', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <label class="btn btn-outline-primary">
-                                    <input type="radio" name="order-type" value="pickup">
-                                    <?php esc_html_e('Pickup', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                            </div>
-
-                            <!-- Dine In Options -->
-                            <div id="dineInOptions" class="pos-tab-content">
-                                <div class="form-group mb-2">
-                                    <label class="form-label"><?php esc_html_e('Table Number', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <input type="text" id="table-number" class="form-control form-control-sm"
-                                        placeholder="<?php esc_attr_e('Enter table number', 'obydullah-restaurant-pos-lite'); ?>">
+                        <h3 class="mb-3"><?php esc_html_e('Stocks', 'obydullah-restaurant-pos-lite'); ?></h3>
+                        <div class="orpl-stocks-grid" id="orpl-stocks-grid">
+                            <!-- Stocks will be loaded via AJAX -->
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span
+                                        class="sr-only"><?php esc_html_e('Loading...', 'obydullah-restaurant-pos-lite'); ?></span>
                                 </div>
-                                <div class="form-group mb-0">
-                                    <label class="form-label"><?php esc_html_e('Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <textarea id="dinein-instructions" class="form-control form-control-sm" rows="2"
-                                        placeholder="<?php esc_attr_e('Add special cooking instructions...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
-                                </div>
-                            </div>
-
-                            <!-- Take Away Options -->
-                            <div id="takeAwayOptions" class="pos-tab-content" style="display: none;">
-                                <div class="form-group mb-2">
-                                    <label class="form-label"><?php esc_html_e('Customer Name', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <input type="text" id="takeaway-name" class="form-control form-control-sm"
-                                        placeholder="<?php esc_attr_e('Enter customer name', 'obydullah-restaurant-pos-lite'); ?>">
-                                </div>
-                                <div class="form-group mb-2">
-                                    <label class="form-label"><?php esc_html_e('Delivery Address', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <textarea id="takeaway-address" class="form-control form-control-sm" rows="2"
-                                        placeholder="<?php esc_attr_e('Enter delivery address', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
-                                </div>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="form-group mb-2">
-                                            <label class="form-label"><?php esc_html_e('Email', 'obydullah-restaurant-pos-lite'); ?></label>
-                                            <input type="email" id="takeaway-email" class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('Enter email address', 'obydullah-restaurant-pos-lite'); ?>">
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="form-group mb-2">
-                                            <label class="form-label"><?php esc_html_e('Mobile', 'obydullah-restaurant-pos-lite'); ?></label>
-                                            <input type="text" id="takeaway-mobile" class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('Enter mobile number', 'obydullah-restaurant-pos-lite'); ?>">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group mb-0">
-                                    <label class="form-label"><?php esc_html_e('Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <textarea id="takeaway-instructions" class="form-control form-control-sm" rows="2"
-                                        placeholder="<?php esc_attr_e('Enter Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
-                                </div>
-                            </div>
-
-                            <!-- Pickup Options -->
-                            <div id="pickupOptions" class="pos-tab-content" style="display: none;">
-                                <div class="form-group mb-2">
-                                    <label class="form-label"><?php esc_html_e('Customer Name', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <input type="text" id="pickup-name" class="form-control form-control-sm"
-                                        placeholder="<?php esc_attr_e('Enter customer name', 'obydullah-restaurant-pos-lite'); ?>">
-                                </div>
-                                <div class="form-group mb-0">
-                                    <label class="form-label"><?php esc_html_e('Mobile', 'obydullah-restaurant-pos-lite'); ?></label>
-                                    <input type="tel" id="pickup-mobile" class="form-control form-control-sm"
-                                        placeholder="<?php esc_attr_e('Enter mobile number', 'obydullah-restaurant-pos-lite'); ?>">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Cart Items -->
-                        <div class="mb-3">
-                            <h4><?php esc_html_e('Cart', 'obydullah-restaurant-pos-lite'); ?></h4>
-                            <div class="orpl-cart-items" id="orpl-cart-items" style="max-height: 200px; overflow-y: auto;">
-                                <div class="text-center py-3 text-muted">
-                                    <?php esc_html_e('Cart is empty', 'obydullah-restaurant-pos-lite'); ?>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Order Summary -->
-                        <div class="mb-3">
-                            <div class="bg-white p-3 rounded border">
-                                <table class="table table-sm table-borderless mb-0">
-                                    <tbody>
-                                        <tr>
-                                            <td class="pl-0"><?php esc_html_e('Subtotal:', 'obydullah-restaurant-pos-lite'); ?></td>
-                                            <td class="text-right pr-0 font-weight-bold" id="orpl-subtotal"><?php echo esc_html($this->helpers->format_currency(0)); ?></td>
-                                        </tr>
-                                        <tr>
-                                            <td class="pl-0"><?php esc_html_e('Discount:', 'obydullah-restaurant-pos-lite'); ?></td>
-                                            <td class="text-right pr-0">
-                                                <input type="number" id="orpl-discount" class="form-control form-control-sm d-inline-block" value="0" min="0" step="0.01" style="width: 90px;">
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="pl-0"><?php esc_html_e('Delivery:', 'obydullah-restaurant-pos-lite'); ?></td>
-                                            <td class="text-right pr-0">
-                                                <input type="number" id="orpl-delivery" class="form-control form-control-sm d-inline-block" value="0" min="0" step="0.01" style="width: 90px;">
-                                            </td>
-                                        </tr>
-                                        <?php if ($this->helpers->is_tax_enabled()): ?>
-                                            <tr>
-                                                <td class="pl-0"><?php esc_html_e('Tax:', 'obydullah-restaurant-pos-lite'); ?></td>
-                                                <td class="text-right pr-0" id="orpl-tax"><?php echo esc_html($this->helpers->format_currency(0)); ?></td>
-                                            </tr>
-                                        <?php endif; ?>
-                                        <?php if ($this->helpers->is_vat_enabled()): ?>
-                                            <tr>
-                                                <td class="pl-0"><?php esc_html_e('VAT:', 'obydullah-restaurant-pos-lite'); ?></td>
-                                                <td class="text-right pr-0" id="orpl-vat"><?php echo esc_html($this->helpers->format_currency(0)); ?></td>
-                                            </tr>
-                                        <?php endif; ?>
-                                        <tr class="border-top">
-                                            <td class="pl-0 pt-2"><strong><?php esc_html_e('Total:', 'obydullah-restaurant-pos-lite'); ?></strong></td>
-                                            <td class="text-right pr-0 pt-2"><strong id="orpl-grand-total" class="text-primary"><?php echo esc_html($this->helpers->format_currency(0)); ?></strong></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="mb-3">
-                            <div class="row">
-                                <div class="col-4">
-                                    <button type="button" id="orpl-clear-cart" class="btn btn-outline-danger btn-block">
-                                        <?php esc_html_e('Clear', 'obydullah-restaurant-pos-lite'); ?>
-                                    </button>
-                                </div>
-                                <div class="col-4">
-                                    <button type="button" id="orpl-save-sale" class="btn btn-outline-primary btn-block">
-                                        <?php esc_html_e('Save', 'obydullah-restaurant-pos-lite'); ?>
-                                    </button>
-                                </div>
-                                <div class="col-4">
-                                    <button type="button" id="orpl-complete-sale" class="btn btn-primary btn-block">
-                                        <?php esc_html_e('Complete', 'obydullah-restaurant-pos-lite'); ?>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Notes -->
-                        <div class="mb-3">
-                            <label for="orpl-notes" class="form-label">
-                                <?php esc_html_e('Notes:', 'obydullah-restaurant-pos-lite'); ?>
-                            </label>
-                            <textarea id="orpl-notes" class="form-control form-control-sm" rows="2" placeholder="<?php esc_attr_e('Add any notes here...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
-                        </div>
-
-                        <!-- Saved Sales -->
-                        <div class="mt-3">
-                            <h5 class="mb-2"><?php esc_html_e('Saved Sales', 'obydullah-restaurant-pos-lite'); ?></h5>
-                            <button type="button" id="orpl-load-saved" class="btn btn-outline-secondary btn-sm mb-2">
-                                <?php esc_html_e('Refresh List', 'obydullah-restaurant-pos-lite'); ?>
-                            </button>
-                            <div class="orpl-saved-list" id="orpl-saved-list" style="max-height: 150px; overflow-y: auto;">
-                                <!-- Saved sales will be loaded here -->
+                                <p class="mt-2">
+                                    <?php esc_html_e('Loading stocks...', 'obydullah-restaurant-pos-lite'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -283,10 +96,225 @@ class Obydullah_Restaurant_POS_Lite_POS
             </div>
         </div>
 
-        <!-- Current sale ID only (nonces are handled via JS object) -->
-        <input type="hidden" id="orpl-current-sale-id" value="">
+        <!-- Right Column: Cart and Order Details -->
+        <div class="col-lg-4">
+            <div class="bg-light p-4 rounded shadow-sm">
+                <!-- Customer -->
+                <div class="form-group mb-3">
+                    <label for="orpl-customer" class="form-label">
+                        <?php esc_html_e('Customer:', 'obydullah-restaurant-pos-lite'); ?>
+                    </label>
+                    <select id="orpl-customer" class="form-control">
+                        <option value=""><?php esc_html_e('Walk-in Customer', 'obydullah-restaurant-pos-lite'); ?>
+                        </option>
+                    </select>
+                </div>
 
-        <?php
+                <!-- Order Type Tabs -->
+                <div class="pos-order-tabs mb-3">
+                    <div class="pos-tab-buttons btn-group btn-group-toggle w-100 mb-3">
+                        <label class="btn btn-outline-primary active">
+                            <input type="radio" name="order-type" value="dineIn" checked>
+                            <?php esc_html_e('Dine In', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <label class="btn btn-outline-primary">
+                            <input type="radio" name="order-type" value="takeAway">
+                            <?php esc_html_e('Take Away', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <label class="btn btn-outline-primary">
+                            <input type="radio" name="order-type" value="pickup">
+                            <?php esc_html_e('Pickup', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                    </div>
+
+                    <!-- Dine In Options -->
+                    <div id="dineInOptions" class="pos-tab-content">
+                        <div class="form-group mb-2">
+                            <label
+                                class="form-label"><?php esc_html_e('Table Number', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <input type="text" id="table-number" class="form-control form-control-sm"
+                                placeholder="<?php esc_attr_e('Enter table number', 'obydullah-restaurant-pos-lite'); ?>">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label
+                                class="form-label"><?php esc_html_e('Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <textarea id="dinein-instructions" class="form-control form-control-sm" rows="2"
+                                placeholder="<?php esc_attr_e('Add special cooking instructions...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Take Away Options -->
+                    <div id="takeAwayOptions" class="pos-tab-content" style="display: none;">
+                        <div class="form-group mb-2">
+                            <label
+                                class="form-label"><?php esc_html_e('Customer Name', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <input type="text" id="takeaway-name" class="form-control form-control-sm"
+                                placeholder="<?php esc_attr_e('Enter customer name', 'obydullah-restaurant-pos-lite'); ?>">
+                        </div>
+                        <div class="form-group mb-2">
+                            <label
+                                class="form-label"><?php esc_html_e('Delivery Address', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <textarea id="takeaway-address" class="form-control form-control-sm" rows="2"
+                                placeholder="<?php esc_attr_e('Enter delivery address', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group mb-2">
+                                    <label
+                                        class="form-label"><?php esc_html_e('Email', 'obydullah-restaurant-pos-lite'); ?></label>
+                                    <input type="email" id="takeaway-email" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('Enter email address', 'obydullah-restaurant-pos-lite'); ?>">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group mb-2">
+                                    <label
+                                        class="form-label"><?php esc_html_e('Mobile', 'obydullah-restaurant-pos-lite'); ?></label>
+                                    <input type="text" id="takeaway-mobile" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('Enter mobile number', 'obydullah-restaurant-pos-lite'); ?>">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label
+                                class="form-label"><?php esc_html_e('Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <textarea id="takeaway-instructions" class="form-control form-control-sm" rows="2"
+                                placeholder="<?php esc_attr_e('Enter Cooking Instructions', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Pickup Options -->
+                    <div id="pickupOptions" class="pos-tab-content" style="display: none;">
+                        <div class="form-group mb-2">
+                            <label
+                                class="form-label"><?php esc_html_e('Customer Name', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <input type="text" id="pickup-name" class="form-control form-control-sm"
+                                placeholder="<?php esc_attr_e('Enter customer name', 'obydullah-restaurant-pos-lite'); ?>">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label
+                                class="form-label"><?php esc_html_e('Mobile', 'obydullah-restaurant-pos-lite'); ?></label>
+                            <input type="tel" id="pickup-mobile" class="form-control form-control-sm"
+                                placeholder="<?php esc_attr_e('Enter mobile number', 'obydullah-restaurant-pos-lite'); ?>">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="mb-3">
+                    <h4><?php esc_html_e('Cart', 'obydullah-restaurant-pos-lite'); ?></h4>
+                    <div class="orpl-cart-items" id="orpl-cart-items" style="max-height: 200px; overflow-y: auto;">
+                        <div class="text-center py-3 text-muted">
+                            <?php esc_html_e('Cart is empty', 'obydullah-restaurant-pos-lite'); ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="mb-3">
+                    <div class="bg-white p-3 rounded border">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="pl-0"><?php esc_html_e('Subtotal:', 'obydullah-restaurant-pos-lite'); ?>
+                                    </td>
+                                    <td class="text-right pr-0 font-weight-bold" id="orpl-subtotal">
+                                        <?php echo esc_html($this->helpers->format_currency(0)); ?></td>
+                                </tr>
+                                <tr>
+                                    <td class="pl-0"><?php esc_html_e('Discount:', 'obydullah-restaurant-pos-lite'); ?>
+                                    </td>
+                                    <td class="text-right pr-0">
+                                        <input type="number" id="orpl-discount"
+                                            class="form-control form-control-sm d-inline-block" value="0" min="0"
+                                            step="0.01" style="width: 90px;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="pl-0"><?php esc_html_e('Delivery:', 'obydullah-restaurant-pos-lite'); ?>
+                                    </td>
+                                    <td class="text-right pr-0">
+                                        <input type="number" id="orpl-delivery"
+                                            class="form-control form-control-sm d-inline-block" value="0" min="0"
+                                            step="0.01" style="width: 90px;">
+                                    </td>
+                                </tr>
+                                <?php if ($this->helpers->is_tax_enabled()): ?>
+                                <tr>
+                                    <td class="pl-0"><?php esc_html_e('Tax:', 'obydullah-restaurant-pos-lite'); ?></td>
+                                    <td class="text-right pr-0" id="orpl-tax">
+                                        <?php echo esc_html($this->helpers->format_currency(0)); ?></td>
+                                </tr>
+                                <?php endif; ?>
+                                <?php if ($this->helpers->is_vat_enabled()): ?>
+                                <tr>
+                                    <td class="pl-0"><?php esc_html_e('VAT:', 'obydullah-restaurant-pos-lite'); ?></td>
+                                    <td class="text-right pr-0" id="orpl-vat">
+                                        <?php echo esc_html($this->helpers->format_currency(0)); ?></td>
+                                </tr>
+                                <?php endif; ?>
+                                <tr class="border-top">
+                                    <td class="pl-0 pt-2">
+                                        <strong><?php esc_html_e('Total:', 'obydullah-restaurant-pos-lite'); ?></strong>
+                                    </td>
+                                    <td class="text-right pr-0 pt-2"><strong id="orpl-grand-total"
+                                            class="text-primary"><?php echo esc_html($this->helpers->format_currency(0)); ?></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mb-3">
+                    <div class="row">
+                        <div class="col-4">
+                            <button type="button" id="orpl-clear-cart" class="btn btn-outline-danger btn-block">
+                                <?php esc_html_e('Clear', 'obydullah-restaurant-pos-lite'); ?>
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button type="button" id="orpl-save-sale" class="btn btn-outline-primary btn-block">
+                                <?php esc_html_e('Save', 'obydullah-restaurant-pos-lite'); ?>
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button type="button" id="orpl-complete-sale" class="btn btn-primary btn-block">
+                                <?php esc_html_e('Complete', 'obydullah-restaurant-pos-lite'); ?>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-3">
+                    <label for="orpl-notes" class="form-label">
+                        <?php esc_html_e('Notes:', 'obydullah-restaurant-pos-lite'); ?>
+                    </label>
+                    <textarea id="orpl-notes" class="form-control form-control-sm" rows="2"
+                        placeholder="<?php esc_attr_e('Add any notes here...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                </div>
+
+                <!-- Saved Sales -->
+                <div class="mt-3">
+                    <h5 class="mb-2"><?php esc_html_e('Saved Sales', 'obydullah-restaurant-pos-lite'); ?></h5>
+                    <button type="button" id="orpl-load-saved" class="btn btn-outline-secondary btn-sm mb-2">
+                        <?php esc_html_e('Refresh List', 'obydullah-restaurant-pos-lite'); ?>
+                    </button>
+                    <div class="orpl-saved-list" id="orpl-saved-list" style="max-height: 150px; overflow-y: auto;">
+                        <!-- Saved sales will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Current sale ID only (nonces are handled via JS object) -->
+<input type="hidden" id="orpl-current-sale-id" value="">
+
+<?php
     }
 
     /** Get categories for POS with caching */
@@ -782,13 +810,12 @@ class Obydullah_Restaurant_POS_Lite_POS
 
                 $accounting_data = [
                     'in_amount' => $grand_total,     // Revenue from sale
-                    'description' => sprintf('Sale #%s completed (Income: %s)', $invoice_id, number_format($income, 2)),
+                    'description' => $invoice_id,
                     'created_at' => current_time('mysql')
                 ];
 
                 $accounting_formats = [
                     '%f',  // in_amount (float)
-                    '%f',  // out_amount (float)
                     '%s',  // description (string)
                     '%s',  // created_at (datetime string)
                 ];
