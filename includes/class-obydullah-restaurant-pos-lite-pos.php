@@ -4,7 +4,7 @@
  *
  * @package Obydullah_Restaurant_POS_Lite
  * @since   1.0.0
- * @version 1.0.2
+ * @version 1.0.4
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -378,7 +378,7 @@ class Obydullah_Restaurant_POS_Lite_POS
         SELECT p.id, p.name, p.image, s.sale_cost, s.quantity, s.status as stock_status
         FROM {$this->products_table} p 
         LEFT JOIN {$this->stocks_table} s ON p.id = s.fk_product_id 
-        WHERE p.status = %s",
+        WHERE p.status = %s AND s.quantity > 0",
             $product_status
         );
 

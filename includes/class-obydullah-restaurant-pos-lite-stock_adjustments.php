@@ -4,6 +4,7 @@
  *
  * @package Obydullah_Restaurant_POS_Lite
  * @since   1.0.0
+ * @version 1.0.4
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -43,201 +44,223 @@ class Obydullah_Restaurant_POS_Lite_Stock_Adjustments
     public function render_page()
     {
         ?>
-        <div class="wrap">
-            <h1 class="wp-heading-inline mb-4">
-                <?php esc_html_e('Stock Adjustments', 'obydullah-restaurant-pos-lite'); ?>
-            </h1>
-            <hr class="wp-header-end">
+<div class="wrap">
+    <h1 class="wp-heading-inline mb-4">
+        <?php esc_html_e('Stock Adjustments', 'obydullah-restaurant-pos-lite'); ?>
+    </h1>
+    <hr class="wp-header-end">
 
-            <div class="row">
-                <!-- Left: Add Adjustment Form -->
-                <div class="col-md-4">
-                    <div class="bg-light p-4 rounded shadow-sm mb-4">
-                        <h2 class="h4 mb-3 mt-1">
-                            <?php esc_html_e('New Stock Adjustment', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
-                        <form id="add-adjustment-form" method="post">
-                            <?php wp_nonce_field('orpl_add_stock_adjustment', 'adjustment_nonce'); ?>
+    <div class="row">
+        <!-- Left: Add Adjustment Form -->
+        <div class="col-md-4">
+            <div class="bg-light p-4 rounded shadow-sm mb-4">
+                <h2 class="h4 mb-3 mt-1">
+                    <?php esc_html_e('New Stock Adjustment', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+                <form id="add-adjustment-form" method="post">
+                    <?php wp_nonce_field('orpl_add_stock_adjustment', 'adjustment_nonce'); ?>
 
-                            <div class="mb-3">
-                                <!-- Stock Selection -->
-                                <div class="form-group mb-3">
-                                    <label for="adjustment-product" class="form-label fw-semibold">
-                                        <?php esc_html_e('Stock', 'obydullah-restaurant-pos-lite'); ?>
+                    <div class="mb-3">
+                        <!-- Stock Selection -->
+                        <div class="form-group mb-3">
+                            <label for="adjustment-product" class="form-label fw-semibold">
+                                <?php esc_html_e('Stock', 'obydullah-restaurant-pos-lite'); ?>
+                                <span class="text-danger">*</span>
+                            </label>
+                            <select name="stock_id" id="adjustment-product" class="form-control" required>
+                                <option value=""><?php esc_html_e('Select Stock', 'obydullah-restaurant-pos-lite'); ?>
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Adjustment Type and Quantity -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="adjustment-type" class="form-label fw-semibold">
+                                        <?php esc_html_e('Type', 'obydullah-restaurant-pos-lite'); ?>
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <select name="stock_id" id="adjustment-product" class="form-control" required>
-                                        <option value=""><?php esc_html_e('Select Stock', 'obydullah-restaurant-pos-lite'); ?></option>
+                                    <select name="adjustment_type" id="adjustment-type" class="form-control" required>
+                                        <option value="increase">
+                                            <?php esc_html_e('Increase', 'obydullah-restaurant-pos-lite'); ?></option>
+                                        <option value="decrease">
+                                            <?php esc_html_e('Decrease', 'obydullah-restaurant-pos-lite'); ?></option>
                                     </select>
                                 </div>
-
-                                <!-- Adjustment Type and Quantity -->
-                                <div class="row mb-3">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="adjustment-type" class="form-label fw-semibold">
-                                                <?php esc_html_e('Type', 'obydullah-restaurant-pos-lite'); ?>
-                                                <span class="text-danger">*</span>
-                                            </label>
-                                            <select name="adjustment_type" id="adjustment-type" class="form-control" required>
-                                                <option value="increase"><?php esc_html_e('Increase', 'obydullah-restaurant-pos-lite'); ?></option>
-                                                <option value="decrease"><?php esc_html_e('Decrease', 'obydullah-restaurant-pos-lite'); ?></option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="adjustment-quantity" class="form-label fw-semibold">
-                                                <?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?>
-                                                <span class="text-danger">*</span>
-                                            </label>
-                                            <input name="quantity" id="adjustment-quantity" type="number" min="1" value="1" class="form-control" required>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- New Stock Calculation -->
-                                <div class="alert alert-light border mb-3">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="text-dark"><?php esc_html_e('Current Stock:', 'obydullah-restaurant-pos-lite'); ?></span>
-                                        <span id="current-stock" class="fw-bold text-dark ml-1">0</span>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="text-dark"><?php esc_html_e('Adjustment:', 'obydullah-restaurant-pos-lite'); ?></span>
-                                        <span id="adjustment-display" class="fw-bold text-success ml-1">+0</span>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-dark"><?php esc_html_e('New Stock:', 'obydullah-restaurant-pos-lite'); ?></span>
-                                        <span id="new-stock" class="fw-bold text-danger ml-1">0</span>
-                                    </div>
-                                </div>
-
-                                <!-- Note -->
-                                <div class="form-group mb-3">
-                                    <label for="adjustment-note" class="form-label fw-semibold">
-                                        <?php esc_html_e('Note', 'obydullah-restaurant-pos-lite'); ?>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="adjustment-quantity" class="form-label fw-semibold">
+                                        <?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?>
+                                        <span class="text-danger">*</span>
                                     </label>
-                                    <textarea name="note" id="adjustment-note" rows="3" class="form-control"
-                                        placeholder="<?php esc_attr_e('Reason for adjustment...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                                    <input name="quantity" id="adjustment-quantity" type="number" min="1" value="1"
+                                        class="form-control" required>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="mt-4">
-                                <button type="submit" id="submit-adjustment" class="btn btn-primary w-100">
-                                    <span class="btn-text"><?php esc_html_e('Apply Adjustment', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    <span class="spinner" style="display:none;"></span>
-                                </button>
+                        <!-- New Stock Calculation -->
+                        <div class="alert alert-light border mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span
+                                    class="text-dark"><?php esc_html_e('Current Stock:', 'obydullah-restaurant-pos-lite'); ?></span>
+                                <span id="current-stock" class="fw-bold text-dark ml-1">0</span>
                             </div>
-                        </form>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span
+                                    class="text-dark"><?php esc_html_e('Adjustment:', 'obydullah-restaurant-pos-lite'); ?></span>
+                                <span id="adjustment-display" class="fw-bold text-success ml-1">+0</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span
+                                    class="text-dark"><?php esc_html_e('New Stock:', 'obydullah-restaurant-pos-lite'); ?></span>
+                                <span id="new-stock" class="fw-bold text-danger ml-1">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Note -->
+                        <div class="form-group mb-3">
+                            <label for="adjustment-note" class="form-label fw-semibold">
+                                <?php esc_html_e('Note', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <textarea name="note" id="adjustment-note" rows="3" class="form-control"
+                                placeholder="<?php esc_attr_e('Reason for adjustment...', 'obydullah-restaurant-pos-lite'); ?>"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" id="submit-adjustment" class="btn btn-primary w-100">
+                            <span
+                                class="btn-text"><?php esc_html_e('Apply Adjustment', 'obydullah-restaurant-pos-lite'); ?></span>
+                            <span class="spinner" style="display:none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Adjustments History Table -->
+        <div class="col-md-8">
+            <div class="bg-light p-3 rounded shadow-sm border">
+                <h2 class="h5 mb-3 fw-semibold">
+                    <?php esc_html_e('Adjustments History', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+
+                <!-- Search and Filter Section -->
+                <div class="search-section mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="search-group flex-grow-1">
+                            <label for="adjustment-search" class="form-label mb-1">
+                                <?php esc_html_e('Search Adjustments', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text" id="adjustment-search" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('Stock name', 'obydullah-restaurant-pos-lite'); ?>">
+                                    <button type="button" id="clear-adjustment-search"
+                                        class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
+                                        style="display: none; padding: 0;">
+                                        <span class="text-muted fs-5">×</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-text">
+                                <?php esc_html_e('Search by stock name', 'obydullah-restaurant-pos-lite'); ?>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right: Adjustments History Table -->
-                <div class="col-md-8">
-                    <div class="bg-light p-3 rounded shadow-sm border">
-                        <h2 class="h5 mb-3 fw-semibold">
-                            <?php esc_html_e('Adjustments History', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
+                <!-- Quick Filters Row -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4">
+                        <label for="type-filter" class="form-label small mb-1">
+                            <?php esc_html_e('Adjustment Type', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <select id="type-filter" class="form-control form-control-sm">
+                            <option value=""><?php esc_html_e('All Types', 'obydullah-restaurant-pos-lite'); ?></option>
+                            <option value="increase"><?php esc_html_e('Increase', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="decrease"><?php esc_html_e('Decrease', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="date-filter" class="form-label small mt-1 mb-1">
+                            <?php esc_html_e('Adjustment Date', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <input type="date" id="date-filter" class="form-control form-control-sm">
+                    </div>
+                </div>
 
-                        <!-- Search and Filter Section -->
-                        <div class="search-section mb-3">
-                            <div class="d-flex flex-wrap align-items-center gap-2">
-                                <div class="search-group flex-grow-1">
-                                    <label for="adjustment-search" class="form-label mb-1">
-                                        <?php esc_html_e('Search Adjustments', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="position-relative flex-grow-1">
-                                            <input type="text" id="adjustment-search"
-                                                class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('Stock name', 'obydullah-restaurant-pos-lite'); ?>">
-                                            <button type="button" id="clear-adjustment-search"
-                                                class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
-                                                style="display: none; padding: 0;">
-                                                <span class="text-muted fs-5">×</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="form-text">
-                                        <?php esc_html_e('Search by stock name', 'obydullah-restaurant-pos-lite'); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Adjustments Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered mb-2">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th><?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Stock', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Type', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Note', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th class="text-right"><?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="adjustment-list" class="bg-white">
+                            <tr>
+                                <td colspan="6" class="text-center p-4">
+                                    <span class="spinner is-active"></span>
+                                    <?php esc_html_e('Loading adjustments...', 'obydullah-restaurant-pos-lite'); ?>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                        <!-- Quick Filters Row -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4">
-                                <label for="type-filter" class="form-label small mb-1">
-                                    <?php esc_html_e('Adjustment Type', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <select id="type-filter" class="form-control form-control-sm">
-                                    <option value=""><?php esc_html_e('All Types', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="increase"><?php esc_html_e('Increase', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="decrease"><?php esc_html_e('Decrease', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                            <div class="col-md-4">
-                                <label for="date-filter" class="form-label small mt-1 mb-1">
-                                    <?php esc_html_e('Adjustment Date', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <input type="date" id="date-filter" class="form-control form-control-sm">
-                            </div>
-                        </div>
-
-                        <!-- Adjustments Table -->
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover table-bordered mb-2">
-                                <thead>
-                                    <tr class="bg-primary text-white">
-                                        <th><?php esc_html_e('Date', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Stock', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Type', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Quantity', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Note', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th class="text-right"><?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
-                                    </tr>
-                                </thead>
-                                <tbody id="adjustment-list" class="bg-white">
-                                    <tr>
-                                        <td colspan="6" class="text-center p-4">
-                                            <span class="spinner is-active"></span>
-                                            <?php esc_html_e('Loading adjustments...', 'obydullah-restaurant-pos-lite'); ?>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Pagination -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
-                            <div class="tablenav-pages">
-                                <span class="displaying-num" id="displaying-num">0 <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
-                                <span class="pagination-links ms-2">
-                                    <a class="first-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
-                                    <a class="prev-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
-                                    <span class="paging-input">
-                                        <input class="current-page form-control form-control-sm" id="current-page-selector" type="text" name="paged" value="1">
-                                        <span class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?> <span class="total-pages">1</span></span>
-                                    </span>
-                                    <a class="next-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
-                                    <a class="last-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
-                                </span>
-                            </div>
-                            <div class="tablenav-pages">
-                                <select id="per-page-select" class="form-control form-control-sm">
-                                    <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                        </div>
+                <!-- Pagination -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
+                    <div class="tablenav-pages">
+                        <span class="displaying-num" id="displaying-num">0
+                            <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
+                        <span class="pagination-links ms-2">
+                            <a class="first-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
+                            <a class="prev-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
+                            <span class="paging-input">
+                                <input class="current-page form-control form-control-sm" id="current-page-selector"
+                                    type="text" name="paged" value="1">
+                                <span
+                                    class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?>
+                                    <span class="total-pages">1</span></span>
+                            </span>
+                            <a class="next-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
+                            <a class="last-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
+                        </span>
+                    </div>
+                    <div class="tablenav-pages">
+                        <select id="per-page-select" class="form-control form-control-sm">
+                            <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
-        <?php
+    </div>
+</div>
+<?php
     }
 
     /** Get products for adjustments form */
@@ -486,35 +509,6 @@ class Obydullah_Restaurant_POS_Lite_Stock_Adjustments
 
             if ($stock_result === false) {
                 throw new Exception(__('Failed to update stock', 'obydullah-restaurant-pos-lite'));
-            }
-
-            if ($adjustment_value > 0) {
-                $description = $adjustment_type === 'increase' ?
-                    'Stock Adjustment (Increase)' : 'Stock Adjustment (Decrease)';
-
-                if ($adjustment_type === 'decrease') {
-                    // Stock decrease = loss/wastage (money lost)
-                    $accounting_data = [
-                        'out_amount' => $adjustment_value,
-                        'description' => $description,
-                        'created_at' => current_time('mysql')
-                    ];
-                    $accounting_format = ['%f', '%s', '%s'];
-                } else {
-                    // Stock increase = gain/return (money gained)
-                    $accounting_data = [
-                        'in_amount' => $adjustment_value,
-                        'description' => $description,
-                        'created_at' => current_time('mysql')
-                    ];
-                    $accounting_format = ['%f', '%s', '%s'];
-                }
-
-                $accounting_result = $wpdb->insert($this->accounting_table, $accounting_data, $accounting_format);
-
-                if ($accounting_result === false) {
-                    throw new Exception(__('Failed to create accounting record', 'obydullah-restaurant-pos-lite'));
-                }
             }
 
             // Commit transaction

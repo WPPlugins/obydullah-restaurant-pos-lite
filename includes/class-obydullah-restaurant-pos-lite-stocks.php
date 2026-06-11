@@ -4,6 +4,7 @@
  *
  * @package Obydullah_Restaurant_POS_Lite
  * @since   1.0.0
+ * @version 1.0.4
  */
 
 if (!defined('ABSPATH'))
