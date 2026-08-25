@@ -338,7 +338,8 @@ tr:hover .pos-row-actions {
   flex-shrink: 0;
 }
 
-.qty-minus, .qty-plus {
+.qty-minus,
+.qty-plus {
   padding: 4px 10px;
   font-size: 14px;
   line-height: 1;
@@ -361,7 +362,7 @@ tr:hover .pos-row-actions {
   .orpl-cart-item-qty {
     gap: 5px;
   }
-  
+
   .qty-input {
     width: 45px;
   }
@@ -700,6 +701,11 @@ tr:hover .pos-row-actions {
   font-size: 0.8rem;
   border-radius: 3px;
   min-width: 120px;
+  margin: 0;
+  line-height: normal;
+  vertical-align: middle;
+  box-sizing: border-box;
+  margin-left: 0.4rem;
 }
 
 .tablenav-pages .tablenav-paging-text {

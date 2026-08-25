@@ -4,7 +4,7 @@
  *
  * @package Obydullah_Restaurant_POS_Lite
  * @since   1.0.0
- * @version 1.0.4
+ * @version 1.0.5
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -656,7 +656,12 @@ class Obydullah_Restaurant_POS_Lite_POS
             $paid_amount = ($action === 'complete') ? $grand_total : 0;
 
             // Calculate income (selling price - buying price)
-            $income = $grand_total - $buy_price_total;
+            // $income = $grand_total - $buy_price_total;
+
+            $net_income = $delivery_cost + ($taxable_amount - $buy_price_total);
+
+            // $revenue = $taxable_amount + $delivery_cost; // This is your real revenue
+            // $gross_profit = $revenue - $buy_price_total; // This is your true gross profit
 
             // Sanitize text inputs
             $cooking_instructions = isset($data['cooking_instructions']) ? sanitize_textarea_field($data['cooking_instructions']) : '';
@@ -803,13 +808,8 @@ class Obydullah_Restaurant_POS_Lite_POS
 
             // Create accounting record only for completed sales
             if ($action === 'complete') {
-                // For accounting:
-                // - out_amount = buy_price_total (cost of goods sold)
-                // - in_amount = grand_total (revenue from sale)
-                // Income is calculated as: in_amount - out_amount
-
                 $accounting_data = [
-                    'in_amount' => $grand_total,     // Revenue from sale
+                    'in_amount' => $net_income,     // Revenue from sale
                     'description' => $invoice_id,
                     'created_at' => current_time('mysql')
                 ];
@@ -832,7 +832,7 @@ class Obydullah_Restaurant_POS_Lite_POS
             wp_send_json_success([
                 'sale_id' => $sale_id,
                 'invoice_id' => $invoice_id,
-                'income' => $income,
+                'income' => $net_income,
                 'message' => $action === 'complete' ? __('Sale completed successfully!', 'obydullah-restaurant-pos-lite') : __('Sale saved successfully!', 'obydullah-restaurant-pos-lite')
             ]);
 

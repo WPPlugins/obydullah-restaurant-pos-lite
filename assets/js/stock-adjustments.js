@@ -1,7 +1,7 @@
 /**
  * Stock Adjustments Manager
  * Plugin: Obydullah_Restaurant_POS_Lite
- * Version: 1.0.1
+ * Version: 1.0.5
  */
 (function ($) {
   "use strict";
@@ -35,7 +35,8 @@
         this.config.addNonce = orplStockAdjustments.addNonce || "";
         this.config.getNonce = orplStockAdjustments.getNonce || "";
         this.config.deleteNonce = orplStockAdjustments.deleteNonce || "";
-        this.config.getProductsNonce = orplStockAdjustments.getProductsNonce || "";
+        this.config.getProductsNonce =
+          orplStockAdjustments.getProductsNonce || "";
         this.config.getStockNonce = orplStockAdjustments.getStockNonce || "";
         this.config.ajaxUrl = orplStockAdjustments.ajaxUrl || "";
         this.config.strings = orplStockAdjustments.strings || {};
@@ -64,6 +65,11 @@
       // Stock selection change
       $("#adjustment-product").on("change", function () {
         var stockId = $(this).val();
+        var selectedOption = $(this).find("option:selected");
+        var netCost = selectedOption.data("net-cost") || 0;
+
+        $("#buy-price").text(parseFloat(netCost).toFixed(2));
+
         if (stockId) {
           self.loadCurrentStock(stockId);
         } else {
@@ -73,9 +79,12 @@
       });
 
       // Type and quantity changes
-      $("#adjustment-type, #adjustment-quantity").on("change input", function () {
-        self.calculateNewStock();
-      });
+      $("#adjustment-type, #adjustment-quantity").on(
+        "change input",
+        function () {
+          self.calculateNewStock();
+        },
+      );
 
       // Search functionality
       var searchTimeout;
@@ -124,17 +133,20 @@
 
       $(document).on("click", ".prev-page", function (e) {
         e.preventDefault();
-        if (self.config.currentPage > 1) self.loadAdjustments(self.config.currentPage - 1);
+        if (self.config.currentPage > 1)
+          self.loadAdjustments(self.config.currentPage - 1);
       });
 
       $(document).on("click", ".next-page", function (e) {
         e.preventDefault();
-        if (self.config.currentPage < self.config.totalPages) self.loadAdjustments(self.config.currentPage + 1);
+        if (self.config.currentPage < self.config.totalPages)
+          self.loadAdjustments(self.config.currentPage + 1);
       });
 
       $(document).on("click", ".last-page", function (e) {
         e.preventDefault();
-        if (self.config.currentPage < self.config.totalPages) self.loadAdjustments(self.config.totalPages);
+        if (self.config.currentPage < self.config.totalPages)
+          self.loadAdjustments(self.config.totalPages);
       });
 
       $(document).on("keypress", "#current-page-selector", function (e) {
@@ -168,11 +180,21 @@
         success: function (response) {
           if (response.success) {
             var select = $("#adjustment-product");
-            select.empty().append('<option value="">' + self.config.strings.selectStock + "</option>");
+            select
+              .empty()
+              .append(
+                '<option value="">' +
+                  self.config.strings.selectStock +
+                  "</option>",
+              );
 
             $.each(response.data, function (_, stock) {
               var displayText = stock.name;
-              select.append($("<option>").val(stock.stock_id).text(displayText));
+              var option = $("<option>")
+                .val(stock.stock_id)
+                .text(displayText)
+                .data("net-cost", stock.net_cost); // ← store buying price
+              select.append(option);
             });
           }
         },
@@ -210,7 +232,11 @@
       self.config.currentPage = page || self.config.currentPage || 1;
 
       let tbody = $("#adjustment-list");
-      tbody.html('<tr><td colspan="6" class="loading-stocks"><span class="spinner is-active"></span> ' + (self.config.strings.loadingAdjustments || "Loading adjustments...") + "</td></tr>");
+      tbody.html(
+        '<tr><td colspan="6" class="loading-stocks"><span class="spinner is-active"></span> ' +
+          (self.config.strings.loadingAdjustments || "Loading adjustments...") +
+          "</td></tr>",
+      );
 
       $.ajax({
         url: self.config.ajaxUrl,
@@ -228,7 +254,12 @@
           tbody.empty();
           if (response.success) {
             if (!response.data.adjustments.length) {
-              tbody.append('<tr><td colspan="6" class="no-stocks">' + (self.config.strings.noAdjustments || "No adjustments found.") + "</td></tr>");
+              tbody.append(
+                '<tr><td colspan="6" class="no-stocks">' +
+                  (self.config.strings.noAdjustments ||
+                    "No adjustments found.") +
+                  "</td></tr>",
+              );
               self.updatePagination(response.data.pagination);
               return;
             }
@@ -251,8 +282,14 @@
               row.append($("<td>").text(adjustment.product_name || "N/A"));
 
               // Type column
-              let typeClass = adjustment.adjustment_type === "increase" ? "badge bg-success" : "badge bg-danger";
-              let typeText = adjustment.adjustment_type === "increase" ? self.config.strings.increase : self.config.strings.decrease;
+              let typeClass =
+                adjustment.adjustment_type === "increase"
+                  ? "badge bg-success"
+                  : "badge bg-danger";
+              let typeText =
+                adjustment.adjustment_type === "increase"
+                  ? self.config.strings.increase
+                  : self.config.strings.decrease;
 
               row.append(
                 $("<td>")
@@ -260,13 +297,18 @@
                   .append(
                     $("<span>")
                       .addClass(typeClass + " badge-status")
-                      .text(typeText)
-                  )
+                      .text(typeText),
+                  ),
               );
 
               // Quantity column
-              let quantityText = (adjustment.adjustment_type === "increase" ? "+" : "-") + adjustment.quantity;
-              let quantityClass = adjustment.adjustment_type === "increase" ? "quantity-increase" : "quantity-decrease";
+              let quantityText =
+                (adjustment.adjustment_type === "increase" ? "+" : "-") +
+                adjustment.quantity;
+              let quantityClass =
+                adjustment.adjustment_type === "increase"
+                  ? "quantity-increase"
+                  : "quantity-decrease";
               row.append($("<td>").addClass(quantityClass).text(quantityText));
 
               // Note column
@@ -280,8 +322,8 @@
                     $("<button>")
                       .addClass("pos-action delete")
                       .text(self.config.strings.delete || "Delete")
-                      .attr("data-id", adjustment.id)
-                  )
+                      .attr("data-id", adjustment.id),
+                  ),
               );
 
               tbody.append(row);
@@ -289,11 +331,19 @@
 
             self.updatePagination(response.data.pagination);
           } else {
-            tbody.append('<tr><td colspan="6" class="error-message">' + response.data + "</td></tr>");
+            tbody.append(
+              '<tr><td colspan="6" class="error-message">' +
+                response.data +
+                "</td></tr>",
+            );
           }
         },
         error: function () {
-          tbody.html('<tr><td colspan="6" class="error-message">' + (self.config.strings.loadError || "Failed to load adjustments.") + "</td></tr>");
+          tbody.html(
+            '<tr><td colspan="6" class="error-message">' +
+              (self.config.strings.loadError || "Failed to load adjustments.") +
+              "</td></tr>",
+          );
         },
       });
     },
@@ -309,15 +359,23 @@
       self.config.totalItems = pagination.total_items;
 
       // Update displaying text
-      $("#displaying-num").text(pagination.total_items + " " + self.config.strings.items);
+      $("#displaying-num").text(
+        pagination.total_items + " " + self.config.strings.items,
+      );
 
       // Update page input and total pages
       $("#current-page-selector").val(self.config.currentPage);
       $(".total-pages").text(self.config.totalPages);
 
       // Update pagination buttons state
-      $(".first-page, .prev-page").prop("disabled", self.config.currentPage === 1);
-      $(".next-page, .last-page").prop("disabled", self.config.currentPage === self.config.totalPages);
+      $(".first-page, .prev-page").prop(
+        "disabled",
+        self.config.currentPage === 1,
+      );
+      $(".next-page, .last-page").prop(
+        "disabled",
+        self.config.currentPage === self.config.totalPages,
+      );
     },
 
     /**
@@ -328,8 +386,12 @@
       var adjustmentType = $("#adjustment-type").val();
       var quantity = parseInt($("#adjustment-quantity").val()) || 0;
 
-      var adjustmentDisplay = (adjustmentType === "increase" ? "+" : "-") + quantity;
-      var newStock = adjustmentType === "increase" ? currentStock + quantity : currentStock - quantity;
+      var adjustmentDisplay =
+        (adjustmentType === "increase" ? "+" : "-") + quantity;
+      var newStock =
+        adjustmentType === "increase"
+          ? currentStock + quantity
+          : currentStock - quantity;
 
       $("#adjustment-display").text(adjustmentDisplay);
       $("#new-stock").text(newStock);
@@ -373,7 +435,10 @@
 
       // Check if decrease would result in negative stock
       var currentStock = parseInt($("#current-stock").text()) || 0;
-      var newStock = adjustmentType === "increase" ? currentStock + parseInt(quantity) : currentStock - parseInt(quantity);
+      var newStock =
+        adjustmentType === "increase"
+          ? currentStock + parseInt(quantity)
+          : currentStock - parseInt(quantity);
 
       if (newStock < 0) {
         if (!confirm(self.config.strings.negativeStockConfirm)) {
@@ -406,7 +471,7 @@
           } else {
             alert(self.config.strings.error + ": " + response.data);
           }
-        }
+        },
       )
         .fail(function () {
           alert(self.config.strings.requestFailed);
@@ -433,10 +498,13 @@
       }
 
       showLimeConfirm(
-        self.config.strings.confirmDelete || "Are you sure you want to delete this adjustment?",
+        self.config.strings.confirmDelete ||
+          "Are you sure you want to delete this adjustment?",
         function onYes() {
           // Disable button and show deleting text
-          $button.prop("disabled", true).text(self.config.strings.deleting || "Deleting...");
+          $button
+            .prop("disabled", true)
+            .text(self.config.strings.deleting || "Deleting...");
 
           $.post(self.config.ajaxUrl, {
             action: "orpl_delete_stock_adjustment",
@@ -446,7 +514,10 @@
             .done(function (response) {
               if (response.success) {
                 self.loadAdjustments(self.config.currentPage);
-                showLimeModal(response.data || "Adjustment deleted successfully.", "Success");
+                showLimeModal(
+                  response.data || "Adjustment deleted successfully.",
+                  "Success",
+                );
               } else {
                 $button.prop("disabled", false).text(originalText);
                 showLimeModal(response.data || "Delete failed.", "Error");
@@ -454,10 +525,14 @@
             })
             .fail(function () {
               $button.prop("disabled", false).text(originalText);
-              showLimeModal(self.config.strings.deleteFailed || "Delete request failed. Please try again.", "Error");
+              showLimeModal(
+                self.config.strings.deleteFailed ||
+                  "Delete request failed. Please try again.",
+                "Error",
+              );
             });
         },
-        self.config.strings.confirmTitle || "Confirm Delete"
+        self.config.strings.confirmTitle || "Confirm Delete",
       );
     },
 

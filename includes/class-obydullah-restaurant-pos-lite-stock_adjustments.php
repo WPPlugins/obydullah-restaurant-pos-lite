@@ -4,7 +4,7 @@
  *
  * @package Obydullah_Restaurant_POS_Lite
  * @since   1.0.0
- * @version 1.0.4
+ * @version 1.0.5
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -117,6 +117,11 @@ class Obydullah_Restaurant_POS_Lite_Stock_Adjustments
                                 <span
                                     class="text-dark"><?php esc_html_e('New Stock:', 'obydullah-restaurant-pos-lite'); ?></span>
                                 <span id="new-stock" class="fw-bold text-danger ml-1">0</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span
+                                    class="text-dark"><?php esc_html_e('Buy Price:', 'obydullah-restaurant-pos-lite'); ?></span>
+                                <span id="buy-price" class="fw-bold text-danger ml-1">0</span>
                             </div>
                         </div>
 

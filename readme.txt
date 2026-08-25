@@ -2,9 +2,9 @@
 Contributors: obydullah
 Donate link: https://obydullah.com
 Tags: point of sale, orders, sales, inventory, takeaway
-Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.0.4
+Requires at least: 6.0
+Tested up to: 7.1
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: obydullah-restaurant-pos-lite
@@ -169,8 +169,12 @@ Yes, the plugin is fully translation-ready and includes .pot file for translator
 
 == Changelog ==
 
-= 1.0.4 =
+= 1.0.5 =
+* Enhanced pagination UI for a smoother user experience.
+* Simplified the dashboard top-selling products display.
+* Refined net income calculation from sales.
 
+= 1.0.4 =
 * Items with zero quantity are now hidden in the POS.
 * Improved and simplified the accounting workflow.
 
@@ -246,3 +250,4 @@ This plugin collects and stores:
 * Accounting records (income, expenses)
 
 All data is stored in the plugin's database tables within your WordPress installation and is not transmitted to external servers. You are responsible for complying with data protection regulations applicable to your region.
+

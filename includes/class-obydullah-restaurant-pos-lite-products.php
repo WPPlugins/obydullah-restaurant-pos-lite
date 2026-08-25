@@ -25,162 +25,177 @@ class Obydullah_Restaurant_POS_Lite_Products
     public function render_page()
     {
         ?>
-        <div class="wrap orpl-products-page">
-            <h1 class="wp-heading-inline mb-3">
-                <?php esc_html_e('Products', 'obydullah-restaurant-pos-lite'); ?>
-            </h1>
-            <hr class="wp-header-end">
+<div class="wrap orpl-products-page">
+    <h1 class="wp-heading-inline mb-3">
+        <?php esc_html_e('Products', 'obydullah-restaurant-pos-lite'); ?>
+    </h1>
+    <hr class="wp-header-end">
 
-            <div class="row mt-3">
-                <!-- Left: Add/Edit Product Form -->
-                <div class="col-lg-4">
-                    <div class="bg-light p-4 rounded shadow-sm">
-                        <h2 id="form-title" class="mb-3 mt-1">
-                            <?php esc_html_e('Add New Product', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
-                        <form id="add-product-form" method="post" enctype="multipart/form-data">
-                            <?php wp_nonce_field('orpl_add_product', 'product_nonce'); ?>
-                            <input type="hidden" id="product-id" name="id" value="">
+    <div class="row mt-3">
+        <!-- Left: Add/Edit Product Form -->
+        <div class="col-lg-4">
+            <div class="bg-light p-4 rounded shadow-sm">
+                <h2 id="form-title" class="mb-3 mt-1">
+                    <?php esc_html_e('Add New Product', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+                <form id="add-product-form" method="post" enctype="multipart/form-data">
+                    <?php wp_nonce_field('orpl_add_product', 'product_nonce'); ?>
+                    <input type="hidden" id="product-id" name="id" value="">
 
-                            <div class="mb-3">
-                                <label for="product-name" class="form-label">
-                                    <?php esc_html_e('Product Name', 'obydullah-restaurant-pos-lite'); ?> <span class="text-danger">*</span>
-                                </label>
-                                <input name="name" id="product-name" type="text" class="form-control" value="" required>
-                            </div>
+                    <div class="mb-3">
+                        <label for="product-name" class="form-label">
+                            <?php esc_html_e('Product Name', 'obydullah-restaurant-pos-lite'); ?> <span
+                                class="text-danger">*</span>
+                        </label>
+                        <input name="name" id="product-name" type="text" class="form-control" value="" required>
+                    </div>
 
-                            <div class="mb-3">
-                                <label for="product-category" class="form-label">
-                                    <?php esc_html_e('Category', 'obydullah-restaurant-pos-lite'); ?> <span class="text-danger">*</span>
-                                </label>
-                                <select name="fk_category_id" id="product-category" class="form-control" required>
-                                    <option value="">
-                                        <?php esc_html_e('Select Category', 'obydullah-restaurant-pos-lite'); ?>
-                                    </option>
-                                </select>
-                            </div>
+                    <div class="mb-3">
+                        <label for="product-category" class="form-label">
+                            <?php esc_html_e('Category', 'obydullah-restaurant-pos-lite'); ?> <span
+                                class="text-danger">*</span>
+                        </label>
+                        <select name="fk_category_id" id="product-category" class="form-control" required>
+                            <option value="">
+                                <?php esc_html_e('Select Category', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
 
-                            <div class="mb-3">
-                                <label for="product-image" class="form-label">
-                                    <?php esc_html_e('Product Image', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <input name="image" id="product-image" type="file" class="form-control" accept="image/*">
-                                <div id="image-preview" class="mt-2" style="display: none;">
-                                    <img id="preview-img" class="img-thumbnail" style="max-height: 150px;">
+                    <div class="mb-3">
+                        <label for="product-image" class="form-label">
+                            <?php esc_html_e('Product Image', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <input name="image" id="product-image" type="file" class="form-control" accept="image/*">
+                        <div id="image-preview" class="mt-2" style="display: none;">
+                            <img id="preview-img" class="img-thumbnail" style="max-height: 150px;">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="product-status" class="form-label">
+                            <?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?>
+                        </label>
+                        <select name="status" id="product-status" class="form-control">
+                            <option value="active">
+                                <?php esc_html_e('Active', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="inactive">
+                                <?php esc_html_e('Inactive', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex mt-4">
+                        <button type="submit" id="submit-product" class="btn-primary mr-2">
+                            <span
+                                class="btn-text"><?php esc_html_e('Save Product', 'obydullah-restaurant-pos-lite'); ?></span>
+                            <span class="spinner" style="display: none; margin-left: 5px;"></span>
+                        </button>
+                        <button type="button" id="cancel-edit" class="btn-secondary" style="display: none;">
+                            <?php esc_html_e('Cancel', 'obydullah-restaurant-pos-lite'); ?>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Right: Products Table -->
+        <div class="col-lg-8">
+            <div class="bg-light p-3 rounded shadow-sm border">
+                <h2 class="h5 mb-3 fw-semibold">
+                    <?php esc_html_e('All Products', 'obydullah-restaurant-pos-lite'); ?>
+                </h2>
+
+                <!-- Search Box -->
+                <div class="search-section mb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="search-group flex-grow-1">
+                            <label for="product-search" class="form-label mb-1">
+                                <?php esc_html_e('Search Products', 'obydullah-restaurant-pos-lite'); ?>
+                            </label>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="position-relative flex-grow-1">
+                                    <input type="text" id="product-search" class="form-control form-control-sm"
+                                        placeholder="<?php esc_attr_e('Product name', 'obydullah-restaurant-pos-lite'); ?>">
+                                    <button type="button" id="clear-search"
+                                        class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
+                                        style="display: none; padding: 0;">
+                                        <span class="text-muted fs-5">×</span>
+                                    </button>
                                 </div>
                             </div>
-
-                            <div class="mb-3">
-                                <label for="product-status" class="form-label">
-                                    <?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?>
-                                </label>
-                                <select name="status" id="product-status" class="form-control">
-                                    <option value="active">
-                                        <?php esc_html_e('Active', 'obydullah-restaurant-pos-lite'); ?>
-                                    </option>
-                                    <option value="inactive">
-                                        <?php esc_html_e('Inactive', 'obydullah-restaurant-pos-lite'); ?>
-                                    </option>
-                                </select>
+                            <div class="form-text">
+                                <?php esc_html_e('Search by product name', 'obydullah-restaurant-pos-lite'); ?>
                             </div>
-
-                            <div class="d-flex mt-4">
-                                <button type="submit" id="submit-product" class="btn-primary mr-2">
-                                    <span class="btn-text"><?php esc_html_e('Save Product', 'obydullah-restaurant-pos-lite'); ?></span>
-                                    <span class="spinner" style="display: none; margin-left: 5px;"></span>
-                                </button>
-                                <button type="button" id="cancel-edit" class="btn-secondary" style="display: none;">
-                                    <?php esc_html_e('Cancel', 'obydullah-restaurant-pos-lite'); ?>
-                                </button>
-                            </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
-                <!-- Right: Products Table -->
-                <div class="col-lg-8">
-                    <div class="bg-light p-3 rounded shadow-sm border">
-                        <h2 class="h5 mb-3 fw-semibold">
-                            <?php esc_html_e('All Products', 'obydullah-restaurant-pos-lite'); ?>
-                        </h2>
 
-                        <!-- Search Box -->
-                        <div class="search-section mb-3">
-                            <div class="d-flex flex-wrap align-items-center gap-2">
-                                <div class="search-group flex-grow-1">
-                                    <label for="product-search" class="form-label mb-1">
-                                        <?php esc_html_e('Search Products', 'obydullah-restaurant-pos-lite'); ?>
-                                    </label>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="position-relative flex-grow-1">
-                                            <input type="text" id="product-search"
-                                                class="form-control form-control-sm"
-                                                placeholder="<?php esc_attr_e('Product name', 'obydullah-restaurant-pos-lite'); ?>">
-                                            <button type="button" id="clear-search"
-                                                class="btn btn-sm btn-link text-decoration-none position-absolute end-0 top-50 translate-middle-y"
-                                                style="display: none; padding: 0;">
-                                                <span class="text-muted fs-5">×</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="form-text">
-                                        <?php esc_html_e('Search by product name', 'obydullah-restaurant-pos-lite'); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Products Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered mb-2">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th width="80"><?php esc_html_e('Image', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th><?php esc_html_e('Name', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="120"><?php esc_html_e('Category', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="100"><?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?></th>
+                                <th width="120" class="text-right">
+                                    <?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list" class="bg-white">
+                            <tr>
+                                <td colspan="5" class="text-center p-4">
+                                    <span class="spinner is-active"></span>
+                                    <?php esc_html_e('Loading products...', 'obydullah-restaurant-pos-lite'); ?>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                        <!-- Products Table -->
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover table-bordered mb-2">
-                                <thead>
-                                    <tr class="bg-primary text-white">
-                                        <th width="80"><?php esc_html_e('Image', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th><?php esc_html_e('Name', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="120"><?php esc_html_e('Category', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="100"><?php esc_html_e('Status', 'obydullah-restaurant-pos-lite'); ?></th>
-                                        <th width="120" class="text-right"><?php esc_html_e('Actions', 'obydullah-restaurant-pos-lite'); ?></th>
-                                    </tr>
-                                </thead>
-                                <tbody id="product-list" class="bg-white">
-                                    <tr>
-                                        <td colspan="5" class="text-center p-4">
-                                            <span class="spinner is-active"></span>
-                                            <?php esc_html_e('Loading products...', 'obydullah-restaurant-pos-lite'); ?>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <!-- Pagination -->
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
-                            <div class="tablenav-pages">
-                                <span class="displaying-num" id="displaying-num">0 <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
-                                <span class="pagination-links ms-2">
-                                    <a class="first-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
-                                    <a class="prev-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
-                                    <span class="paging-input">
-                                        <input class="current-page form-control form-control-sm" id="current-page-selector" type="text" name="paged" value="1">
-                                        <span class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?> <span class="total-pages">1</span></span>
-                                    </span>
-                                    <a class="next-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
-                                    <a class="last-page btn btn-sm btn-dark" href="#" title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
-                                </span>
-                            </div>
-                            <div class="tablenav-pages">
-                                <select id="per-page-select" class="form-control form-control-sm">
-                                    <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                    <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?></option>
-                                </select>
-                            </div>
-                        </div>
+                <!-- Pagination -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-2">
+                    <div class="tablenav-pages">
+                        <span class="displaying-num" id="displaying-num">0
+                            <?php esc_html_e('items', 'obydullah-restaurant-pos-lite'); ?></span>
+                        <span class="pagination-links ms-2">
+                            <a class="first-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('First page', 'obydullah-restaurant-pos-lite'); ?>">«</a>
+                            <a class="prev-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Previous page', 'obydullah-restaurant-pos-lite'); ?>">‹</a>
+                            <span class="paging-input">
+                                <input class="current-page form-control form-control-sm" id="current-page-selector"
+                                    type="text" name="paged" value="1">
+                                <span
+                                    class="tablenav-paging-text"><?php esc_html_e('of', 'obydullah-restaurant-pos-lite'); ?>
+                                    <span class="total-pages">1</span></span>
+                            </span>
+                            <a class="next-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Next page', 'obydullah-restaurant-pos-lite'); ?>">›</a>
+                            <a class="last-page btn btn-sm btn-dark" href="#"
+                                title="<?php esc_attr_e('Last page', 'obydullah-restaurant-pos-lite'); ?>">»</a>
+                        </span>
+                    </div>
+                    <div class="tablenav-pages">
+                        <select id="per-page-select" class="form-control form-control-sm">
+                            <option value="10">10 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="20">20 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="50">50 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                            <option value="100">100 <?php esc_html_e('per page', 'obydullah-restaurant-pos-lite'); ?>
+                            </option>
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
-        <?php
+    </div>
+</div>
+<?php
     }
 
     /** Get categories for product form */
