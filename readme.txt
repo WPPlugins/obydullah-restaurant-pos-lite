@@ -2,9 +2,10 @@
 Contributors: obydullah
 Donate link: https://obydullah.com
 Tags: point of sale, orders, sales, inventory, takeaway
-Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.0.5
+Requires at least: 6.5
+Requires PHP: 8.0
+Tested up to: 7.2
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: obydullah-restaurant-pos-lite
@@ -81,20 +82,7 @@ Watch the full tutorial and demo of Obydullah Restaurant POS Lite here: [Video T
 * Any food service business
 * Small to medium-sized food establishments
 
-= Requirements =
-
-* WordPress 5.0 or higher
-* PHP 7.4 or higher (recommended PHP 8.0+)
-* MySQL 5.6 or higher / MariaDB 10.0 or higher
-* WordPress Administrator access for setup
-
 == Installation ==
-
-= Minimum Requirements =
-
-* WordPress 5.0 or higher
-* PHP 7.4 or higher
-* MySQL 5.6 or higher
 
 = Automatic Installation =
 
@@ -112,17 +100,17 @@ Watch the full tutorial and demo of Obydullah Restaurant POS Lite here: [Video T
 
 = Setup =
 
-1. After activation, go to **OBY Restaurant POS** in your WordPress admin menu
-2. Start by configuring your shop settings in **OBY Restaurant POS → Settings**
-3. Add your product categories in **OBY Restaurant POS → Categories**
-4. Add your menu items in **OBY Restaurant POS → Products**
-5. Set up your initial stock in **OBY Restaurant POS → Stocks**
-6. You're ready to start taking orders in **OBY Restaurant POS → POS**
+1. After activation, go to **Restaurant POS** in your WordPress admin menu
+2. Start by configuring your shop settings in **Restaurant POS → Settings**
+3. Add your product categories in **Restaurant POS → Categories**
+4. Add your menu items in **Restaurant POS → Products**
+5. Set up your initial stock in **Restaurant POS → Stocks**
+6. You're ready to start taking orders in **Restaurant POS → POS**
 
 == Frequently Asked Questions ==
 
 = How do I add menu items? =
-Go to **OBY Restaurant POS → Products** in your WordPress admin to add menu items and organize them by categories.
+Go to **Restaurant POS → Products** in your WordPress admin to add menu items and organize them by categories.
 
 = Can I track inventory? =
 Yes! The plugin includes complete inventory management with stock tracking and automatic low stock alerts. It automatically updates stock levels when sales are completed.
@@ -137,7 +125,7 @@ Yes, the plugin includes professional receipt and invoice printing for completed
 Yes, customer information can be stored in the Customer Management section for repeat orders and better service. Customer emails must be unique to avoid duplicates.
 
 = How do I set up taxes and VAT? =
-Go to **OBY Restaurant POS → Settings** to configure tax rates, VAT rates, currency, and other shop settings. You can enable/disable these features as needed.
+Go to **Restaurant POS → Settings** to configure tax rates, VAT rates, currency, and other shop settings. You can enable/disable these features as needed.
 
 = Can I save orders for later completion? =
 Yes, you can save orders in the POS and complete them later. Saved orders appear in the "Saved Sales" section and can be loaded, edited, or deleted.
@@ -146,7 +134,7 @@ Yes, you can save orders in the POS and complete them later. Saved orders appear
 Yes, the plugin automatically tracks sales income and creates accounting entries. You can also manually add income/expense entries for other transactions.
 
 = How do I view sales reports? =
-Go to **OBY Restaurant POS → Dashboard** for an overview of today's and monthly sales, income, expenses, and profits. The Sales section provides detailed transaction history.
+Go to **Restaurant POS → Dashboard** for an overview of today's and monthly sales, income, expenses, and profits. The Sales section provides detailed transaction history.
 
 = Can multiple users access the POS? =
 Yes, any WordPress user with the `manage_options` capability (typically Administrators) can access and use the POS system.
@@ -168,6 +156,9 @@ Yes, the plugin is fully translation-ready and includes .pot file for translator
 10. Settings Panel – Configure taxes, receipts, and system preferences.
 
 == Changelog ==
+
+= 1.0.6 =
+* Added Requires PHP header to readme.
 
 = 1.0.5 =
 * Enhanced pagination UI for a smoother user experience.
@@ -208,6 +199,11 @@ Yes, the plugin is fully translation-ready and includes .pot file for translator
 * Shop configuration and settings
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+* Recommended update for all users.
+* No database changes required.
+* Backward compatible with version 1.0.5.
 
 = 1.0.2 =
 * Recommended update for all users.
@@ -250,4 +246,3 @@ This plugin collects and stores:
 * Accounting records (income, expenses)
 
 All data is stored in the plugin's database tables within your WordPress installation and is not transmitted to external servers. You are responsible for complying with data protection regulations applicable to your region.
-

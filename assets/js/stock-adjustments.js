@@ -1,7 +1,7 @@
 /**
  * Stock Adjustments Manager
  * Plugin: Obydullah_Restaurant_POS_Lite
- * Version: 1.0.5
+ * Version: 1.0.6
  */
 (function ($) {
   "use strict";
